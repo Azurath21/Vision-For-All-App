@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision For All • Eye Exercises</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="app-title"><span class="t-vision">Vision</span> <span class="t-for">For</span> <span class="t-all">All</span></h1>
+    <nav class="navbar" aria-label="Primary">
+      <a class="nav-item" id="nav-timer" href="index.html">Timer</a>
+      <a class="nav-item" id="nav-diet" href="diet.html">Diet</a>
+      <a class="nav-item active" id="nav-exercises" href="exercises.html" aria-current="page">Eye Exercises</a>
+      <a class="nav-item" id="nav-cleaning" href="cleaning.html">Eye Cleaning</a>
+      <a class="nav-item" id="nav-quiz" href="eye-quiz.html">Eye Quiz</a>
+    </nav>
+    <br><br>
+    <section>
+      <h2 style="font-size: 32px; text-decoration: underline;">Why Eye Exercises Matter</h2>
+      <br>
+      <p>Your eyes are muscles, and just like any other muscle in your body, they work better when you use and care for them regularly. Simple eye exercises can improve focus, reduce strain from screens, and help your eyes adjust more easily between near and far objects. Taking a few minutes each day to rest, stretch, and strengthen your eyes can go a long way in keeping your vision clear and your eyes comfortable — now and in the future.</p>
+    </section>
+    <br><br><br>
+    <section>
+      <h2 style="font-size: 32px; text-decoration: underline;">Eye Exercises</h2>
+      <br><br>
+      <ul style="list-style: none; padding-left: 0; margin: 0;">
+        <li>
+          <h3 style="font-size: 28px;">Eye Rolling</h3>
+          <br>
+          <img src="assets/exercises/ex1.png" alt="Eye Rolling" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>Gently roll your eyes in a circle — first clockwise, then counterclockwise — 5 times each way. This helps improve flexibility in the eye muscles and can relieve tension from long periods of reading or screen use.</p>
+          <br><br><br>
+        </li>
+        <li>
+          <h3 style="font-size: 28px;">Focus Switching</h3>
+          <br>
+          <img src="assets/exercises/ex2.png" alt="Focus Switching" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>Hold your thumb about 15 cm in front of your face. Focus on it for a few seconds, then shift your gaze to something far away (like a tree or wall), and back again. Do this 10 times to train your eye muscles to adjust focus quickly and clearly.</p>
+          <br><br><br>
+        </li>
+        <li>
+          <h3 style="font-size: 28px;">Palming</h3>
+          <br>
+          <img src="assets/exercises/ex3.png" alt="Palming" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>Rub your hands together to warm them up, then gently place your palms over your closed eyes for about a minute. This blocks out light and relaxes the muscles around your eyes, giving them a mini “rest break.”</p>
+          <br><br><br>
+        </li>
+        <li>
+          <h3 style="font-size: 28px;">Figure Eight</h3>
+          <br>
+          <img src="assets/exercises/ex4.png" alt="Figure Eight" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>Imagine a giant “8” lying on its side about 3 meters in front of you. Slowly trace the shape with your eyes — first in one direction for 30 seconds, then the other.
+            This builds better control over your eye muscles and improves coordination, especially helpful for reading and tracking moving objects.</p>
+          <br><br><br>
+        </li>
+        <li>
+          <h3 style="font-size: 28px;">Near and Far Tracking</h3>
+          <br>
+          <img src="assets/exercises/ex5.png" alt="Near and Far Tracking" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>Hold your thumb out in front of your face and slowly move it closer to your nose, keeping your eyes focused on it. Then move it back out again. Repeat this 10 times. This helps strengthen the muscles that control focus and improves how quickly your eyes adjust between near and far objects.</p>
+          <br><br><br>
+        </li>
+      </ul>
+    </section>
+  </div>
+  
+  <div id="face-indicator" class="face-indicator not-detected" aria-live="polite">
+    <span class="dot"></span>
+    <span class="label">Face not detected</span>
+  </div>
+  <div class="metrics" aria-live="polite">
+    <div class="metric" id="metric-light">
+      <span class="metric-label">Light:</span>
+      <span id="light-level">--</span>
+    </div>
+    <div class="metric" id="metric-distance">
+      <span class="metric-label">Distance:</span>
+      <span id="distance-level">--</span>
+    </div>
+  </div>
+  <div class="viz-wrapper">
+    <canvas id="viz-canvas" width="640" height="480" aria-label="Detections visualization"></canvas>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20:20:20 Eyesight Timer</title>
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+    <div class="container">
+        <h1 class="app-title"><span class="t-vision">Vision</span> <span class="t-for">For</span> <span class="t-all">All</span></h1>
+        <nav class="navbar" aria-label="Primary">
+            <a class="nav-item active" id="nav-timer" href="index.html" aria-current="page">Timer</a>
+            <a class="nav-item" id="nav-diet" href="diet.html">Diet</a>
+            <a class="nav-item" id="nav-exercises" href="exercises.html">Eye Exercises</a>
+            <a class="nav-item" id="nav-cleaning" href="cleaning.html">Eye Cleaning</a>
+            <a class="nav-item" id="nav-quiz" href="eye-quiz.html">Eye Quiz</a>
+        </nav>
+        <div class="timers-grid">
+            <div class="timer-card mode-work" id="work-timer">
+
+                <div class="slide-viewport">
+                    <div class="slide-track" id="slide-track">
+                        <div class="slide" id="slide-timer">
+                            <div class="ring">
+                                <svg width="180" height="180" viewBox="0 0 100 100" class="progress-svg">
+                                    <circle class="ring-bg" cx="50" cy="50" r="45"/>
+                                    
+                                    <circle class="ring-fg work" id="work-progress" cx="50" cy="50" r="45"/>
+                                    
+                                    <circle class="ring-fg break" id="break-progress" cx="50" cy="50" r="35"/>
+                                </svg>
+                                <div class="ring-center">
+                                    <div class="time" id="work-display">20:00</div>
+                                    <div class="label">Work</div>
+                                    <div class="time small" id="break-display">00:20</div>
+                                    <div class="label small">Break</div>
+                                </div>
+                            </div>
+                            <div class="controls" id="timer-controls">
+                                <button id="pause-btn">Start</button>
+                                <button id="reset-btn">Reset</button>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="viz-wrapper">
+            <canvas id="viz-canvas" width="640" height="480" aria-label="Detections visualization"></canvas>
+        </div>
+    </div>
+    
+    
+    <div id="face-indicator" style="position:fixed;bottom:70px;left:16px;background:#fff;padding:8px 14px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,0.2);z-index:9999;display:flex;align-items:center;gap:8px;font-size:14px;">
+        <span class="dot" style="width:12px;height:12px;border-radius:50%;background:#dc3545;"></span>
+        <span class="label">Face not detected</span>
+    </div>
+    <div class="metrics" style="position:fixed;bottom:16px;left:16px;background:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.2);z-index:9999;display:flex;gap:20px;font-size:14px;">
+        <div class="metric" id="metric-light">
+            <span style="color:#6b7280;">Light:</span>
+            <span id="light-level">--</span>
+        </div>
+        <div class="metric" id="metric-distance">
+            <span style="color:#6b7280;">Distance:</span>
+            <span id="distance-level">--</span>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js"></script>
+    <script src="script.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision For All • Eye Cleaning</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="app-title"><span class="t-vision">Vision</span> <span class="t-for">For</span> <span class="t-all">All</span></h1>
+    <nav class="navbar" aria-label="Primary">
+      <a class="nav-item" id="nav-timer" href="index.html">Timer</a>
+      <a class="nav-item" id="nav-diet" href="diet.html">Diet</a>
+      <a class="nav-item" id="nav-exercises" href="exercises.html">Eye Exercises</a>
+      <a class="nav-item active" id="nav-cleaning" href="cleaning.html" aria-current="page">Eye Cleaning</a>
+      <a class="nav-item" id="nav-quiz" href="eye-quiz.html">Eye Quiz</a>
+    </nav>
+    <br><br>
+    <section>
+      <h2 style="font-size: 32px; text-decoration: underline;">Why Eye Cleaning Matters</h2>
+      <br>
+      <p>Our eyes face dust, germs, and irritants every day — from screens to outdoor air. Cleaning your eyes properly helps prevent infections, irritation, and long-term damage. But doing it the wrong way — like rubbing or using unsafe products — can actually make things worse. Simple habits like flushing your eyes safely, removing tiny particles gently, or using clean compresses can make a big difference in keeping your eyes healthy, comfortable, and protected.</p>
+    </section>
+    <br><br><br>
+    <section>
+      <h2 style="font-size: 32px; text-decoration: underline;">Eye Cleaning Tips</h2>
+      <br><br>
+      <ul style="list-style: none; padding-left: 0; margin: 0;">
+        <li>
+          <h3 style="font-size: 28px;">Flushing the Eyes</h3>
+          <br>
+          <img src="assets/cleaning/clean1.png" alt="Cleaning Tip 1" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>If something harmful gets into your eye — like soap, chemicals, or dust — rinse it out right away. Use an eyewash solution if available; otherwise, clean running water works. Remove contact lenses first. Tilt your head so the affected eye is lower and let water flow from the inner to the outer corner while keeping the eye open. Rinse for at least 10–15 minutes (up to an hour for strong chemicals), gently rolling your eyes to clear under the eyelid.</p>
+          <br><br><br>
+        </li>
+        <li>
+          <h3 style="font-size: 28px;">Getting Rid of Small Particles</h3>
+          <br>
+          <img src="assets/cleaning/clean2.png" alt="Cleaning Tip 2" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>For dust, dirt, or a loose eyelash: Wash your hands, look in a mirror to locate the speck, then blink several times to let tears flush it out. If it sits at the corner of your eye, use a clean, wet cotton swab to gently lift it away. Do not rub your eye.</p>
+          <br><br><br>
+        </li>
+        <li>
+          <h3 style="font-size: 28px;">Using a Compress</h3>
+          <br>
+          <img src="assets/cleaning/clean3.png" alt="Cleaning Tip 3" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>For swelling or soreness, place a clean cloth soaked in cold or warm water over your closed eye without pressing. Cold compresses reduce swelling; warm compresses soothe irritation and can help with blocked oil glands.</p>
+          <br><br><br>
+        </li>
+        <li>
+          <h3 style="font-size: 28px;">Tea Tree Oil</h3>
+          <br>
+          <img src="assets/cleaning/clean4.png" alt="Cleaning Tip 4" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>For eyelid inflammation, a gentle tea tree oil eyelid cleanser or shampoo (never pure oil) can help. Carefully clean the eyelids while keeping product out of the eye to remove bacteria and support lid health.</p>
+          <br><br><br>
+        </li>
+        <li>
+          <h3 style="font-size: 28px;">Eye Drops</h3>
+          <br>
+          <img src="assets/cleaning/clean5.png" alt="Cleaning Tip 5" class="content-img" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAAAAACw='" />
+          <br><br>
+          <p>Eye drops can ease dryness, itchiness, or irritation, but not all are right for every problem. Overuse or the wrong type may worsen symptoms. Check with an eye doctor before starting new drops, especially if you have ongoing eye conditions.</p>
+          <br><br><br>
+        </li>
+      </ul>
+    </section>
+  </div>
+  
+  <div id="face-indicator" class="face-indicator not-detected" aria-live="polite">
+    <span class="dot"></span>
+    <span class="label">Face not detected</span>
+  </div>
+  <div class="metrics" aria-live="polite">
+    <div class="metric" id="metric-light">
+      <span class="metric-label">Light:</span>
+      <span id="light-level">--</span>
+    </div>
+    <div class="metric" id="metric-distance">
+      <span class="metric-label">Distance:</span>
+      <span id="distance-level">--</span>
+    </div>
+  </div>
+  <div class="viz-wrapper">
+    <canvas id="viz-canvas" width="640" height="480" aria-label="Detections visualization"></canvas>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>

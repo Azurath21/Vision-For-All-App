@@ -1,0 +1,24 @@
+# Extras folder (conversion scripts, old models)
+ml/extras/
+
+# Data folder (large dataset files)
+ml/data/
+
+# Node modules
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Temp files
+*.tmp
+*.log

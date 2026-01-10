@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision For All • Eye Quiz</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="app-title"><span class="t-vision">Vision</span> <span class="t-for">For</span> <span class="t-all">All</span></h1>
+    <nav class="navbar" aria-label="Primary">
+      <a class="nav-item" id="nav-timer" href="index.html">Timer</a>
+      <a class="nav-item" id="nav-diet" href="diet.html">Diet</a>
+      <a class="nav-item" id="nav-exercises" href="exercises.html">Eye Exercises</a>
+      <a class="nav-item" id="nav-cleaning" href="cleaning.html">Eye Cleaning</a>
+      <a class="nav-item active" id="nav-quiz" href="eye-quiz.html" aria-current="page">Eye Quiz</a>
+    </nav>
+
+    <div class="quiz-card" id="quiz">
+      <div class="quiz-header">
+        <img id="quiz-img" alt="Quiz placeholder image" src="assets/quiz/q1.png" />
+        <div>
+          <div class="quiz-q" id="quiz-question">Loading question…</div>
+          <div id="quiz-topic" style="color:#6b7280;font-size:0.9rem"></div>
+          <div id="streaks" style="margin-top:6px;color:#374151;font-size:0.95rem">
+            Streak: <span id="streak-current">0</span> • Best: <span id="streak-best">0</span>
+          </div>
+        </div>
+      </div>
+      <form id="quiz-form">
+        <div class="answers" id="answers"></div>
+        <div class="quiz-actions">
+          <button type="submit" class="primary">Check Answer</button>
+          <button type="button" id="next-btn">New Question</button>
+        </div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div id="face-indicator" class="face-indicator" aria-live="polite">Face: Not detected</div>
+    <div class="metrics">
+      <div>Light Level: <span id="light-level">--</span></div>
+      <div>Distance: <span id="distance-level">--</span></div>
+    </div>
+    <div class="viz-wrapper">
+      <canvas id="viz-canvas" width="640" height="480" aria-label="Detections visualization"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // Quiz data
+    const QUIZ_BANK = [
+      { q: 'Which vitamin in carrots helps you see in low light?', options: ['Vitamin C','Vitamin A','Vitamin D','Vitamin B12'], correct: 1, topic: 'Diet' },
+      { q: 'Spinach is good for your eyes because it contains:', options: ['Sugar','Salt','Antioxidants','Caffeine'], correct: 2, topic: 'Diet' },
+      { q: 'What part of the egg supports clear vision?', options: ['Shell','White','Yolk','Albumen'], correct: 2, topic: 'Diet' },
+      { q: 'Which of these fruits is rich in antioxidants for eye health?', options: ['Banana','Blueberries','Mango','Grapes'], correct: 1, topic: 'Diet' },
+      { q: 'Salmon helps with:', options: ['Eye color','Dry eyes','Eye size','Night blindness'], correct: 1, topic: 'Diet' },
+      { q: 'Which food is high in both vitamin A and E?', options: ['Sweet potatoes','Apples','Rice','Cheese'], correct: 0, topic: 'Diet' },
+      { q: 'Broccoli contains vitamin C and helps:', options: ['Make your eyes brown','Reduce light sensitivity','Strengthen eye tissue','Sharpen your ears'], correct: 2, topic: 'Diet' },
+      { q: 'Which fruit is best known for being full of vitamin C?', options: ['Orange','Apple','Pineapple','Kiwi'], correct: 0, topic: 'Diet' },
+      { q: 'What is a good eye-healthy snack that contains vitamin E?', options: ['Pretzels','Almonds','Crackers','Pickles'], correct: 1, topic: 'Diet' },
+      { q: 'Red bell peppers are good for the eyes because they are rich in:', options: ['Water','Vitamin C','Sugar','Protein'], correct: 1, topic: 'Diet' },
+      { q: 'What is the 20-20-20 rule?', options: ['Blink 20 times every 20 minutes','Look 20 feet away for 20 seconds every 20 minutes','Sleep for 20 minutes after 20 minutes of reading','Watch TV 20 minutes per day'], correct: 1, topic: 'Exercises' },
+      { q: 'Rolling your eyes helps with:', options: ['Blurry vision','Muscle flexibility','Changing eye color','Hearing'], correct: 1, topic: 'Exercises' },
+      { q: 'Focus switching means:', options: ['Focusing only on near objects','Closing your eyes tightly','Shifting your focus between near and far objects','Watching a screen without blinking'], correct: 2, topic: 'Exercises' },
+      { q: 'What does “palming” involve?', options: ['Rubbing your eyes hard','Warming your hands and placing them gently over your closed eyes','Putting cream on your palms','Splashing water on your eyes'], correct: 1, topic: 'Exercises' },
+      { q: 'Why is blinking often important during screen time?', options: ['It makes you smarter','It cools the eyes','It keeps your eyes moist','It sharpens your vision'], correct: 2, topic: 'Exercises' },
+      { q: 'The “figure eight” exercise helps improve:', options: ['Memory','Focus and eye coordination','Hand strength','Night vision'], correct: 1, topic: 'Exercises' },
+      { q: 'If your eyes feel dry, you should:', options: ['Rub them','Stare at a screen','Blink more often','Keep them open as long as possible'], correct: 2, topic: 'Exercises' },
+      { q: 'What is one benefit of palming your eyes?', options: ['Strengthens eyelids','Relaxes eye muscles','Increases tear production','Makes you sleepy'], correct: 1, topic: 'Exercises' },
+      { q: 'Eye exercises help most with:', options: ['Changing eye color','Stretching leg muscles','Reducing strain and improving focus','Making you taller'], correct: 2, topic: 'Exercises' },
+      { q: 'The figure eight is done by:', options: ['Moving your head in circles','Tracing an 8 shape with your eyes','Blinking 8 times','Walking in circles'], correct: 1, topic: 'Exercises' },
+      { q: "If something gets in your eye, what's the safest first step?", options: ['Rub your eye','Flush with clean water','Cover it and sleep','Use hand sanitizer'], correct: 1, topic: 'Cleaning' },
+      { q: 'Why should you remove contact lenses before flushing your eyes?', options: ["They're too expensive","They might fall out","They can trap harmful particles","They're slippery"], correct: 2, topic: 'Cleaning' },
+      { q: 'When flushing your eye, tilt your head so:', options: ['Water goes into both eyes','The clean eye is lower','The affected eye is higher','The affected eye is lower'], correct: 3, topic: 'Cleaning' },
+      { q: 'How long should you flush your eyes if you get something like soap or chemicals in them?', options: ['1 minute','3–5 minutes','10–15 minutes','30 seconds'], correct: 2, topic: 'Cleaning' },
+      { q: 'If you see something stuck in your eye, what should you do?', options: ['Rub it hard','Use a clean, wet cotton swab if it’s in the corner','Blow air into your eye','Try to poke it out'], correct: 1, topic: 'Cleaning' },
+      { q: 'What should you always do before touching your eye?', options: ['Wash your hands','Drink water','Use eye drops','Close your eyes'], correct: 0, topic: 'Cleaning' },
+      { q: 'A warm or cold compress helps with:', options: ['Changing vision','Swelling or irritation','Blurry vision','Eye color'], correct: 1, topic: 'Cleaning' },
+      { q: 'What should you avoid doing with a compress?', options: ['Using warm water','Rubbing or pressing hard','Laying down','Using a towel'], correct: 1, topic: 'Cleaning' },
+      { q: 'What can tea tree oil be used for (with guidance)?', options: ['Eye drops','Eye makeup','Cleaning eyelids','Eyelash growth'], correct: 2, topic: 'Cleaning' },
+      { q: 'Before using eye drops regularly, it’s a good idea to:', options: ['Ask your teacher','Ask a friend','Ask an eye doctor','Try 3 different kinds'], correct: 2, topic: 'Cleaning' }
+    ];
+
+    const quizImg = document.getElementById('quiz-img');
+    const qEl = document.getElementById('quiz-question');
+    const topicEl = document.getElementById('quiz-topic');
+    const answersEl = document.getElementById('answers');
+    const feedbackEl = document.getElementById('feedback');
+    const form = document.getElementById('quiz-form');
+    const nextBtn = document.getElementById('next-btn');
+    const streakCurrentEl = document.getElementById('streak-current');
+    const streakBestEl = document.getElementById('streak-best');
+
+    let current = null;
+    let answered = false;
+
+    const LS_KEYS = {
+      current: 'quiz_streak_current',
+      best: 'quiz_streak_best'
+    };
+
+    function getStreaks() {
+      const c = Number(localStorage.getItem(LS_KEYS.current) || '0');
+      const b = Number(localStorage.getItem(LS_KEYS.best) || '0');
+      return { c: isNaN(c) ? 0 : c, b: isNaN(b) ? 0 : b };
+    }
+
+    function setStreaks(c, b) {
+      localStorage.setItem(LS_KEYS.current, String(c));
+      localStorage.setItem(LS_KEYS.best, String(b));
+      streakCurrentEl.textContent = String(c);
+      streakBestEl.textContent = String(b);
+    }
+
+    function pickRandom() {
+      const idx = Math.floor(Math.random() * QUIZ_BANK.length);
+      return { ...QUIZ_BANK[idx], idx };
+    }
+
+    function renderQuestion() {
+      current = pickRandom();
+      qEl.textContent = current.q;
+      topicEl.textContent = current.topic ? `Topic: ${current.topic}` : '';
+      feedbackEl.textContent = '';
+      answersEl.innerHTML = '';
+      answered = false;
+      // Fixed per-question placeholder image: assets/quiz/q1.png .. q30.png
+      const imgIndex = current.idx + 1; // 1-based for filenames
+      quizImg.onerror = null; // reset old handler
+      quizImg.src = `assets/quiz/q${imgIndex}.png`;
+      quizImg.onerror = () => { quizImg.src = 'assets/exercises/ex1.png'; };
+
+      current.options.forEach((opt, i) => {
+        const id = `opt-${i}`;
+        const label = document.createElement('label');
+        label.className = 'answer-label';
+        label.setAttribute('for', id);
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'answer';
+        input.id = id;
+        input.value = i;
+        const span = document.createElement('span');
+        span.textContent = `${String.fromCharCode(65+i)}) ${opt}`;
+        label.appendChild(input);
+        label.appendChild(span);
+        answersEl.appendChild(label);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (answered) return; // prevent double counting
+      const selected = form.querySelector('input[name="answer"]:checked');
+      if (!selected) {
+        feedbackEl.textContent = 'Please select an option.';
+        return;
+      }
+      const selIdx = Number(selected.value);
+      const labels = Array.from(answersEl.querySelectorAll('.answer-label'));
+      labels.forEach((l, i) => {
+        l.classList.remove('correct','wrong');
+        if (i === current.correct) l.classList.add('correct');
+      });
+      const { c, b } = getStreaks();
+      let newC = c;
+      let newB = b;
+      if (selIdx === current.correct) {
+        feedbackEl.textContent = 'Correct! 🎉';
+        newC = c + 1;
+        newB = Math.max(b, newC);
+      } else {
+        feedbackEl.textContent = 'Incorrect. The correct answer is highlighted.';
+        const wrong = labels[selIdx];
+        if (wrong) wrong.classList.add('wrong');
+        newC = 0;
+      }
+      setStreaks(newC, newB);
+      answered = true;
+    });
+
+    nextBtn.addEventListener('click', renderQuestion);
+
+    // Initial load
+    const s = getStreaks();
+    setStreaks(s.c, s.b);
+    renderQuestion();
+  </script>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js"></script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>
